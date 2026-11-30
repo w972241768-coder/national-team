@@ -449,7 +449,7 @@ h2.pstitle small{display:inline}
   </div>
 </details>
 
-<h2 id="part1">一 · 盘中实时行情 <small>LIVE · 盘中 30 分钟自动刷新 · 收盘后仅取一次最终值 · 版本 20261130-0945</small></h2>
+<h2 id="part1">一 · 盘中实时行情 <small>LIVE · 盘中 30 分钟自动刷新 · 收盘后仅取一次最终值 · 版本 20261130-0950</small></h2>
 <div class="note" id="qnote">正在连接实时行情源…</div>
 <!--IDB:START-->
 <div class="panel">
@@ -1108,7 +1108,7 @@ function loadQuoteSnap(){
 /* 版本自检：ver.json 只有几十字节，弱网也能拿到。
    若云端版本比本页新，说明用户看到的是浏览器缓存的旧版，直接给一键更新入口。
    ⚠️ 旧版本身没有这段代码，所以本次升级仍需要用户打开带 ?v= 的新链接或点按钮。 */
-var BUILD_ID="20261130-0945";
+var BUILD_ID="20261130-0950";
 function forceUpdate(){
   try{location.replace(location.pathname+"?v="+Date.now())}
   catch(e){location.reload()}
@@ -1531,6 +1531,14 @@ async function loadIntraday(force){
      于是每天开盘头十分钟必被误判成「分时源连接超时」，整张图和上方图例一直是「—」（2026-11-30 修）。 */
   if(etfs.length<5||times.length<2){
     INTRADAY_FAILS++;
+    /* 开盘第 1 分钟：标的都取到了，只是分钟点还没累积成序列 ⇒ 不是故障，
+       给一句提示并 45 秒后自动补画，别按「连接超时」红字吓人。 */
+    if(etfs.length>=5&&times.length<2&&isTradingNow()){
+      $("intraday").innerHTML='<div class="note dim">⏳ 开盘第 1 分钟，分钟点尚未累积（已取到 '+
+        etfs.length+"/"+list.length+' 只），约 1 分钟后自动重绘；已确认数据不受影响。</div>';
+      setTimeout(function(){loadIntraday(true)},45000);
+      return;
+    }
     var stale=INTRADAY_LAST_HTML
       ? '<div class="err" style="margin:0 0 6px">⚠️ 分时源连接超时或网络过慢（取到 '+etfs.length+"/"+list.length+
         " 只），当前显示 "+esc(INTRADAY_LAST_AT)+" 的上一次快照（<b>非实时</b>）；盘中会自动退避重试，收盘后请点右侧按钮手动重试。</div>"+

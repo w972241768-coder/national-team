@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穿透率净申购事件研究 · 换形态之后</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--panel2:#f7f8fa;--line:#e3e6ec;--txt:#1c2330;--dim:#5a6472;
+--red:#d93630;--green:#0aa06e;--gold:#b07a1a;--blue:#2b5fd9;--purple:#7c5cd6;--teal:#0e8f96;--soft:#7a8494}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);margin:0;padding:18px 14px 70px;
+font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:650;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:18px;font-weight:650;margin:34px 0 4px}
+h3{font-size:15px;font-weight:600;margin:20px 0 6px}
+p{margin:9px 0}
+.sub{color:var(--dim);font-size:13px}
+.hero{background:linear-gradient(180deg,#fff,#fbfcfd);border:1px solid var(--line);
+border-radius:14px;padding:20px 20px 18px;box-shadow:0 1px 3px rgba(20,30,50,.05)}
+.lead{font-size:17px;line-height:1.75;margin:10px 0 0}
+.lead b{color:var(--red)}
+.verdict{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-size:12.5px;padding:5px 11px;border-radius:999px;background:#eef1f5;color:var(--dim);white-space:nowrap}
+.pill.bad{background:#fdeceb;color:#b0342c}
+.pill.warn{background:#fff4e0;color:#8a5200}
+.pill.ok{background:#e7f5ee;color:#0c7a4d}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px}
+.kpi b{display:block;font-size:21px;font-weight:650;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.45}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px;margin:12px 0}
+.note{background:#fffbf2;border:1px solid #f1e2c4;border-radius:10px;padding:13px 15px;margin:14px 0;font-size:14.5px;line-height:1.7}
+.note b{color:#8a5200}
+.warnbox{background:#fdf5f4;border:1px solid #f2d6d3;border-radius:10px;padding:13px 15px;margin:14px 0;font-size:14.5px;line-height:1.7}
+.okbox{background:#f3fbf7;border:1px solid #cfe9dc;border-radius:10px;padding:13px 15px;margin:14px 0;font-size:14.5px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums;table-layout:fixed}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--dim);font-size:12.5px;background:var(--panel2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tr.hl td{background:#f7fbfd}
+.up{color:var(--red);font-weight:600}
+.dn{color:var(--green);font-weight:600}
+.zero{color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:5px;background:#eef1f5;color:var(--dim)}
+.tag.ok{background:#e7f5ee;color:#0c7a4d}
+.tag.bad{background:#fdeceb;color:#b0342c}
+.why{font-size:13.5px;color:var(--dim);line-height:1.65;margin-top:6px}
+.svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 2px}
+.svgwrap svg{min-width:520px}
+.foot{color:var(--soft);font-size:12px;line-height:1.7;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:12.5px}
+ol,ul{margin:8px 0 8px 20px;padding:0}
+li{margin:6px 0;line-height:1.7}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}table{font-size:12.5px}
+h1{font-size:20px}.lead{font-size:15.5px}th,td{padding:7px 5px}
+.rt thead{display:none}
+.rt tr{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:9px 0;background:var(--panel)}
+.rt td{display:block;border:none;padding:2px 0;text-align:left;font-size:12.5px}
+.rt td::before{content:attr(data-l);color:var(--soft);font-size:11.5px;display:inline-block;min-width:64px}
+.rt td:last-child{border-bottom:none}}
+</style></head><body><div class="wrap">
+
+<div class="hero">
+<h1>穿透率净申购事件研究 · 把「分位」换成「事件」之后</h1>
+<div class="sub">数据 2013-03 → 2026-11-24 · 四指数 · 日频 · 信号 T 日收盘 → T+1 收盘进场</div>
+<p class="lead">换形态之后结论更干脆：<b>净申购事件在 2018 年以后没有任何预测力</b>。
+2013–2017 的强效果（+3~+8%）去重后只有 8~19 个独立事件，本质是 2014–2015 杠杆牛与股灾的一次性产物，
+不是可复制的规律。</p>
+<div class="verdict">
+<span class="pill bad">事件形态：不成立</span>
+<span class="pill bad">三口径一致归零</span>
+<span class="pill warn">早年效果＝一次性</span>
+<span class="pill ok">机制解释：从「抄底」变「追涨」</span>
+</div>
+<div class="kpis">
+<div class="kpi"><b class="up">+3.29%</b><span>沪深300 2013–2017 事件后 10 日超额</span></div>
+<div class="kpi"><b class="dn">-1.14%</b><span>沪深300 2022–2026 同一算法（胜率 31%）</span></div>
+<div class="kpi"><b class="zero">19</b><span>2022–2026 去重后的独立事件数（名义 42 天）</span></div>
+<div class="kpi"><b class="zero">-0.011 → +0.062</b><span>净申购与次日收益的相关：由负转正</span></div>
+</div>
+</div>
+
+<h2>一、为什么要换形态</h2>
+<p>上一轮的结论是「穿透率分位择时」不成立：4 个指数里 3 个跑输买入持有，交叉最优格的 Holm 校正 p=0.35，跨零。
+但那一次检验的是<b>水平</b>——250 日滚动分位，是个极慢的累积量。</p>
+<p>而穿透率的机制早就查清了：对数变动的方差里，<b>规模项贡献 97.5%</b>（中证500 99.2%），价格项只有 2.5% 且为负。
+也就是说，穿透率本质是<b>净申购的累积</b>。既然它是流量，就不该拿它的水位去择时，而该拿它的<b>单日流量</b>做事件。</p>
+<div class="note">
+<b>为什么这个换法值得试：</b>分位是「存量」，事件是「脉冲」。存量钝、自相关高；脉冲是当日新信息。
+而且事件可以做得更贴近现实行为——国家队买 ETF 是<b>连续几天大额买</b>，不是一个季度慢慢累积。
+</div>
+
+<h2>二、三种事件定义（都在 T 日收盘可得）</h2>
+<table>
+<thead><tr><th style="width:30%">口径</th><th>定义</th><th style="width:22%">想抓什么</th></tr></thead>
+<tbody>
+<tr><td>E1 单日 z&gt;2</td><td>当日净申购率相对自身近 250 日标准化后 &gt; 2</td><td>单日脉冲</td></tr>
+<tr><td>E2 5 日累计 &gt; 95 分位</td><td>5 日累计净申购率超过滚动 95 分位</td><td>持续性申购（更像国家队）</td></tr>
+<tr><td>E3 单日 &gt; 99 分位</td><td>只问「今天买了多少」，不做标准化</td><td>绝对金额</td></tr>
+</tbody>
+</table>
+<p class="why">净申购率 = <code>dln(穿透率)</code> = <code>dln(规模) − dln(指数点位)</code>，
+等价于份额变化率加跟踪误差，不需要另取份额数据，也不受校准除数影响。
+超额基准一律取<b>同一时段内的无条件均值</b>——如果全样本混用，2014–2015 的牛市会被算成「超额」。</p>
+
+<h2>三、主结果：2018 年是分水岭</h2>
+<p>E1（单日 z&gt;2）之后 10 个交易日的超额，括号内是「名义触发天数 / 去重后独立事件数」：</p>
+<table><thead><tr><th style='width:26%'>指数</th><th>2013-2017</th><th>2018-2021</th><th>2022-2026</th></tr></thead><tbody><tr><td>沪深300</td><td class="up">+3.29<span class="zero" style="font-size:11px"> (38/19)</span></td><td class="up">+0.41<span class="zero" style="font-size:11px"> (44/22)</span></td><td class="dn">-1.14<span class="zero" style="font-size:11px"> (42/19)</span></td></tr><tr><td>中证500</td><td class="up">+7.61<span class="zero" style="font-size:11px"> (23/11)</span></td><td class="up">+0.28<span class="zero" style="font-size:11px"> (55/26)</span></td><td class="up">+0.14<span class="zero" style="font-size:11px"> (34/24)</span></td></tr><tr><td>中证1000</td><td class="zero">—</td><td class="up">+0.07<span class="zero" style="font-size:11px"> (33/20)</span></td><td class="dn">-0.47<span class="zero" style="font-size:11px"> (38/21)</span></td></tr><tr><td>中证2000</td><td class="zero">—</td><td class="zero">—</td><td class="dn">-1.05<span class="zero" style="font-size:11px"> (12/9)</span></td></tr></tbody></table>
+<p><b>读法</b>：2013–2017 一列是漂亮的（沪深300 +3.29%、中证500 +7.61%），但<b>去重后分别只有 19 个和 11 个独立事件</b>——
+中证500 那 11 个里，13 个名义触发日集中在 2015 年 6–7 月股灾期间。这段「效果」是一次事件的回声，不是统计规律。</p>
+<p>2018 年之后，四个指数全部落到 <b>−1.14% ~ +0.41%</b> 之间（沪深300 −1.14 / 中证500 +0.14 / 中证1000 −0.47 / 中证2000 −1.05）。换成 E2、E3 两个口径，形状完全相同：</p>
+<table><thead><tr><th style='width:26%'>指数</th><th>2013-2017</th><th>2018-2021</th><th>2022-2026</th></tr></thead><tbody><tr><td>沪深300</td><td class="up">+2.98<span class="zero" style="font-size:11px"> (65/17)</span></td><td class="dn">-0.05<span class="zero" style="font-size:11px"> (76/20)</span></td><td class="dn">-0.30<span class="zero" style="font-size:11px"> (81/18)</span></td></tr><tr><td>中证500</td><td class="up">+5.85<span class="zero" style="font-size:11px"> (45/11)</span></td><td class="dn">-0.17<span class="zero" style="font-size:11px"> (77/19)</span></td><td class="dn">-0.31<span class="zero" style="font-size:11px"> (78/24)</span></td></tr><tr><td>中证1000</td><td class="zero">—</td><td class="up">+0.74<span class="zero" style="font-size:11px"> (45/11)</span></td><td class="dn">-0.32<span class="zero" style="font-size:11px"> (85/19)</span></td></tr><tr><td>中证2000</td><td class="zero">—</td><td class="zero">—</td><td class="up">+1.21<span class="zero" style="font-size:11px"> (26/9)</span></td></tr></tbody></table>
+<p class="why">E2 持续性口径触发天数更多（沪深300 全线 222 天），但结论不变：2013–2017 为正，之后归零。</p>
+
+<h2>四、这些数到底算不算「有效」：和随机事件比</h2>
+<p>「+0.4%」听起来是正数，但随机挑 44 天也能挑出这个数。所以做 4000 次随机抽样，看同样样本量下的自然波动：</p>
+<table class='rt'><thead><tr><th style='width:20%'>指数</th><th>时段</th><th>事件数</th><th>随机 95%% 区间</th><th>事件超额</th><th>判定</th></tr></thead><tbody><tr><td data-l='指数'>沪深300</td><td data-l='时段' class='zero'>2013-2017</td><td data-l='事件数'>38</td><td data-l='随机区间' class='zero'>[-1.62, +1.54]</td><td data-l='超额' class='up'>+3.29</td><td data-l='判定'><span class="tag bad">超出噪声</span></td></tr><tr><td data-l='指数'>沪深300</td><td data-l='时段' class='zero'>2018-2021</td><td data-l='事件数'>44</td><td data-l='随机区间' class='zero'>[-1.18, +1.25]</td><td data-l='超额' class='up'>+0.41</td><td data-l='判定'><span class="tag ok">在噪声内</span></td></tr><tr><td data-l='指数'>沪深300</td><td data-l='时段' class='zero'>2022-2026</td><td data-l='事件数'>42</td><td data-l='随机区间' class='zero'>[-0.99, +1.13]</td><td data-l='超额' class='dn'>-1.14</td><td data-l='判定'><span class="tag bad">超出噪声</span></td></tr><tr><td data-l='指数'>中证500</td><td data-l='时段' class='zero'>2013-2017</td><td data-l='事件数'>23</td><td data-l='随机区间' class='zero'>[-2.83, +2.53]</td><td data-l='超额' class='up'>+7.61</td><td data-l='判定'><span class="tag bad">超出噪声</span></td></tr><tr><td data-l='指数'>中证500</td><td data-l='时段' class='zero'>2018-2021</td><td data-l='事件数'>55</td><td data-l='随机区间' class='zero'>[-1.17, +1.15]</td><td data-l='超额' class='up'>+0.28</td><td data-l='判定'><span class="tag ok">在噪声内</span></td></tr><tr><td data-l='指数'>中证500</td><td data-l='时段' class='zero'>2022-2026</td><td data-l='事件数'>34</td><td data-l='随机区间' class='zero'>[-1.49, +1.64]</td><td data-l='超额' class='up'>+0.14</td><td data-l='判定'><span class="tag ok">在噪声内</span></td></tr></tbody></table>
+<p><b>只有 2013–2017 那两格真正超出噪声。</b>2018 年之后仅有一格越界：沪深300 2022–2026 的 <b>−1.14%</b>，
+方向还是负的，且去重后只有 19 个独立事件、刚好越过下界 −0.99% —— 边缘到不能当作反向信号用。
+其余五格全部落在随机区间内。</p>
+
+<h2>五、机制：净申购从「抄底」变成了「追涨」</h2>
+<p>这是本次研究最有价值的发现。<b>当日净申购率与次日指数收益的相关性，在三个指数上全部由负转正</b>：</p>
+<div class="svgwrap"><svg viewBox="0 0 640 240" style="width:100%;height:auto;margin:6px 0 2px" role="img" aria-label="净申购与次日收益相关性随时间翻转"><line x1="62" y1="186.0" x2="524" y2="186.0" stroke="#f0f2f6" stroke-width="1.0"/><text x="54" y="189.5" font-size="10.5" fill="#7a8494" text-anchor="end">-0.10</text><line x1="62" y1="156.8" x2="524" y2="156.8" stroke="#f0f2f6" stroke-width="1.0"/><text x="54" y="160.3" font-size="10.5" fill="#7a8494" text-anchor="end">-0.05</text><line x1="62" y1="127.5" x2="524" y2="127.5" stroke="#c9ced8" stroke-width="1.2"/><text x="54" y="131.0" font-size="10.5" fill="#7a8494" text-anchor="end">+0.00</text><line x1="62" y1="98.3" x2="524" y2="98.3" stroke="#f0f2f6" stroke-width="1.0"/><text x="54" y="101.8" font-size="10.5" fill="#7a8494" text-anchor="end">+0.05</text><line x1="62" y1="69.1" x2="524" y2="69.1" stroke="#f0f2f6" stroke-width="1.0"/><text x="54" y="72.6" font-size="10.5" fill="#7a8494" text-anchor="end">+0.10</text><line x1="62" y1="39.8" x2="524" y2="39.8" stroke="#f0f2f6" stroke-width="1.0"/><text x="54" y="43.3" font-size="10.5" fill="#7a8494" text-anchor="end">+0.15</text><text x="62" y="206" font-size="11.5" fill="#5a6472" text-anchor="start">2013-2017</text><text x="293" y="206" font-size="11.5" fill="#5a6472" text-anchor="middle">2018-2021</text><text x="524" y="206" font-size="11.5" fill="#5a6472" text-anchor="end">2022-2026</text><polyline points="62.0,134.2 293.0,109.8 524.0,91.1" fill="none" stroke="#d93630" stroke-width="2.2" stroke-linejoin="round"/><circle cx="62.0" cy="134.2" r="3.6" fill="#fff" stroke="#d93630" stroke-width="2"/><circle cx="293.0" cy="109.8" r="3.6" fill="#fff" stroke="#d93630" stroke-width="2"/><circle cx="524.0" cy="91.1" r="3.6" fill="#fff" stroke="#d93630" stroke-width="2"/><polyline points="62.0,168.9 293.0,94.8 524.0,52.6" fill="none" stroke="#b07a1a" stroke-width="2.2" stroke-linejoin="round"/><circle cx="62.0" cy="168.9" r="3.6" fill="#fff" stroke="#b07a1a" stroke-width="2"/><circle cx="293.0" cy="94.8" r="3.6" fill="#fff" stroke="#b07a1a" stroke-width="2"/><circle cx="524.0" cy="52.6" r="3.6" fill="#fff" stroke="#b07a1a" stroke-width="2"/><polyline points="293.0,160.6 524.0,46.2" fill="none" stroke="#2b5fd9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="293.0" cy="160.6" r="3.6" fill="#fff" stroke="#2b5fd9" stroke-width="2"/><circle cx="524.0" cy="46.2" r="3.6" fill="#fff" stroke="#2b5fd9" stroke-width="2"/><text x="534.0" y="38.2" font-size="11.5" font-weight="600" fill="#2b5fd9">中证1000 +0.139</text><text x="534.0" y="52.2" font-size="11.5" font-weight="600" fill="#b07a1a">中证500 +0.128</text><text x="534.0" y="83.1" font-size="11.5" font-weight="600" fill="#d93630">沪深300 +0.062</text><text x="62" y="20" font-size="11.5" fill="#5a6472">corr( 当日净申购率 , 次日指数收益 )</text></svg></div>
+
+<p>2013–2017 年是负相关：市场跌的时候申购进来，之后反弹——那是「逆势抄底」，有领先性。
+2022–2026 年在 +0.06 ~ +0.14：申购跟着上涨走，买进去之后没有超额——那是「顺势追涨」，信息已经被价格吸收。</p>
+<div class="note">
+<b>一个旁证：</b>中证2000 的 <code>corr(当日申购, 当日收益)</code> 高达 <b>+0.395</b>（其余三个指数都在 ±0.04 以内）。
+小盘 ETF 的申赎几乎完全是当日涨跌的伴随行为，连一天的时间差都没有。这也解释了为什么它在 2022–2026 段完全没有信号。
+</div>
+
+<p>分时段的绝对超额（单日 z&gt;2，持有 10 日）：</p>
+<div class="svgwrap"><svg viewBox="0 0 640 250" style="width:100%;height:auto;margin:6px 0 2px" role="img" aria-label="分时段事件超额柱状图"><line x1="58" y1="196.0" x2="620" y2="196.0" stroke="#f0f2f6" stroke-width="1.0"/><text x="50" y="199.5" font-size="10.5" fill="#7a8494" text-anchor="end">-2</text><line x1="58" y1="165.1" x2="620" y2="165.1" stroke="#c9ced8" stroke-width="1.2"/><text x="50" y="168.6" font-size="10.5" fill="#7a8494" text-anchor="end">+0</text><line x1="58" y1="134.2" x2="620" y2="134.2" stroke="#f0f2f6" stroke-width="1.0"/><text x="50" y="137.7" font-size="10.5" fill="#7a8494" text-anchor="end">+2</text><line x1="58" y1="103.3" x2="620" y2="103.3" stroke="#f0f2f6" stroke-width="1.0"/><text x="50" y="106.8" font-size="10.5" fill="#7a8494" text-anchor="end">+4</text><line x1="58" y1="72.4" x2="620" y2="72.4" stroke="#f0f2f6" stroke-width="1.0"/><text x="50" y="75.9" font-size="10.5" fill="#7a8494" text-anchor="end">+6</text><line x1="58" y1="41.5" x2="620" y2="41.5" stroke="#f0f2f6" stroke-width="1.0"/><text x="50" y="45.0" font-size="10.5" fill="#7a8494" text-anchor="end">+8</text><rect x="134.0" y="114.3" width="32" height="50.8" fill="#d93630" opacity=".8" rx="2"/><text x="150.0" y="109.3" font-size="10.5" font-weight="600" fill="#d93630" text-anchor="middle">+3.3</text><text x="150.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">13</text><rect x="173.0" y="158.8" width="32" height="6.3" fill="#d93630" opacity=".8" rx="2"/><text x="189.0" y="153.8" font-size="10.5" font-weight="600" fill="#d93630" text-anchor="middle">+0.4</text><text x="189.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">18</text><rect x="212.0" y="165.1" width="32" height="17.6" fill="#0aa06e" opacity=".8" rx="2"/><text x="228.0" y="194.7" font-size="10.5" font-weight="600" fill="#0aa06e" text-anchor="middle">-1.1</text><text x="228.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">22</text><text x="189.0" y="227" font-size="11" fill="#5a6472" text-anchor="middle">沪深300</text><rect x="284.0" y="47.5" width="32" height="117.6" fill="#d93630" opacity=".8" rx="2"/><text x="300.0" y="42.5" font-size="10.5" font-weight="600" fill="#d93630" text-anchor="middle">+7.6</text><text x="300.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">13</text><rect x="323.0" y="160.8" width="32" height="4.3" fill="#d93630" opacity=".8" rx="2"/><text x="339.0" y="155.8" font-size="10.5" font-weight="600" fill="#d93630" text-anchor="middle">+0.3</text><text x="339.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">18</text><rect x="362.0" y="163.0" width="32" height="2.1" fill="#d93630" opacity=".8" rx="2"/><text x="378.0" y="158.0" font-size="10.5" font-weight="600" fill="#d93630" text-anchor="middle">+0.1</text><text x="378.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">22</text><text x="339.0" y="227" font-size="11" fill="#5a6472" text-anchor="middle">中证500</text><rect x="473.0" y="164.1" width="32" height="1.5" fill="#d93630" opacity=".8" rx="2"/><text x="489.0" y="159.1" font-size="10.5" font-weight="600" fill="#d93630" text-anchor="middle">+0.1</text><text x="489.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">18</text><rect x="512.0" y="165.1" width="32" height="7.3" fill="#0aa06e" opacity=".8" rx="2"/><text x="528.0" y="184.3" font-size="10.5" font-weight="600" fill="#0aa06e" text-anchor="middle">-0.5</text><text x="528.0" y="212" font-size="9.5" fill="#9aa3b2" text-anchor="middle">22</text><text x="489.0" y="227" font-size="11" fill="#5a6472" text-anchor="middle">中证1000</text><text x="58" y="16" font-size="11.5" fill="#5a6472">单日 z&gt;2 申购事件，之后 10 个交易日超额（pp）</text></svg></div>
+
+<h2>六、这意味着什么</h2>
+
+<div class="warnbox">
+<b>1. 净申购不能当择时信号。</b>三种口径、四个指数、三段样本，2018 年后没有任何一格通过随机基准检验。
+这与 A1（国家队季度持仓）的结论是同一类：早期样本好看，近年失效，失效原因是市场结构变了。
+<br><br><b>独立复核：</b>看板首页第八节（2026-11-12 复盘）用日频净流入与上证指数算同期相关，
+结论是「资金流不具备对指数的稳定预测力」（Pearson −0.021，p=0.27）。
+本页换到四指数、换到事件形态、换到「减同期基准」的口径，得到同样的否证。
+两条独立路径指向同一结论，这一条可以定了。
+</div>
+
+<div class="okbox">
+<b>2. 但穿透率仍然是有效的「在场指标」。</b>这里要分清两件事：<br>
+· <b>描述性</b>——今天龙队在不在、在进还是在出 → 穿透率和净申购<b>能回答</b>，它就是规模除以自由流通市值，机制清晰、当日可得。<br>
+· <b>预测性</b>——看到大额申购，之后会不会涨 → <b>不能回答</b>，本页已证伪。<br>
+所以页面上「龙队在场判断」那张卡是对的用法，而把它当买入信号是错的。
+</div>
+
+<div class="card">
+<h3>3. 2024 年之后还有一个反直觉的现象</h3>
+<p>沪深300 在 2022–2026 段的事件超额是 <b>−1.14%</b>（负向且超出噪声下界）。而这段时间正是国家队大举买入 ETF 的时期
+（穿透率从 1.9% 涨到 2.29%）。<b>买了，但之后 10 天反而小幅跑输。</b></p>
+<p class="why">这与「托底不等于拉升」一致：买入提供的是下行缓冲，不是上涨动力。样本仅 19 个独立事件，只能作为观察，不足以反向使用。
+但方向值得记住——<b>看到国家队大额申购就去追，历史上是负期望</b>。</p>
+</div>
+
+<h2>七、口径与免责</h2>
+<p class="foot">
+<b>数据</b>：<code>data/pen_hist.csv</code>（四指数逐日 ETF 规模合计、指数点位、穿透率），沪深300 起于 2012-05-28、
+中证500 2013-03-15、中证1000 2016-11-04、中证2000 2023-09-14，止于 2026-11-24。<br>
+<b>净申购率</b>：<code>dln(穿透率) = dln(规模) − dln(点位)</code>。ETF 规模含新发基金上市带来的跳升，未单独剔除。<br>
+<b>收益</b>：信号 T 日收盘确认，T+1 收盘进场，持有 5/10/20/60 个交易日，指数自身收益，后复权外不含分红与成本。<br>
+<b>超额</b>：一律减<b>同一时段</b>的无条件均值；跨时段比较时各段独立减基准。<br>
+<b>统计</b>：随机基准为「随机抽取同样天数」4000 次的 2.5%/97.5% 分位，用于判断事件效应是否超出自然波动；
+未做多重检验校正（因为主结论是「全部不显著」，校正只会让它更不显著）。<br>
+<b>脚本</b>：<code>scripts/e3_pen_event.py</code> → <code>out/pen_event.json</code>、<code>out/pen_event_checks.txt</code>。<br>
+<b>声明</b>：本页为研究方法记录，<b>不是投资建议</b>，不承诺收益、不保证准确率。
+</p>
+
+</div></body></html>

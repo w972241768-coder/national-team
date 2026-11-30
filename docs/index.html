@@ -449,7 +449,7 @@ h2.pstitle small{display:inline}
   </div>
 </details>
 
-<h2 id="part1">一 · 盘中实时行情 <small>LIVE · 盘中 30 分钟自动刷新 · 收盘后仅取一次最终值 · 版本 20261124-1224</small></h2>
+<h2 id="part1">一 · 盘中实时行情 <small>LIVE · 盘中 30 分钟自动刷新 · 收盘后仅取一次最终值 · 版本 20261130-0945</small></h2>
 <div class="note" id="qnote">正在连接实时行情源…</div>
 <!--IDB:START-->
 <div class="panel">
@@ -1108,7 +1108,7 @@ function loadQuoteSnap(){
 /* 版本自检：ver.json 只有几十字节，弱网也能拿到。
    若云端版本比本页新，说明用户看到的是浏览器缓存的旧版，直接给一键更新入口。
    ⚠️ 旧版本身没有这段代码，所以本次升级仍需要用户打开带 ?v= 的新链接或点按钮。 */
-var BUILD_ID="20261124-1224";
+var BUILD_ID="20261130-0945";
 function forceUpdate(){
   try{location.replace(location.pathname+"?v="+Date.now())}
   catch(e){location.reload()}
@@ -1526,7 +1526,10 @@ async function loadIntraday(force){
   var timeSet={};
   etfs.forEach(function(x){Object.keys(x.amt).forEach(function(t){timeSet[t]=1})});
   var times=Object.keys(timeSet).sort();
-  if(times.length<10||etfs.length<5){
+  /* 失败判据只认「真没有数据」：有效标的 <5 只，或当日分钟点 <2 根。
+     原判据是 times.length<10，而 09:30 开盘到 09:40 之间分钟点天然不足 10 根，
+     于是每天开盘头十分钟必被误判成「分时源连接超时」，整张图和上方图例一直是「—」（2026-11-30 修）。 */
+  if(etfs.length<5||times.length<2){
     INTRADAY_FAILS++;
     var stale=INTRADAY_LAST_HTML
       ? '<div class="err" style="margin:0 0 6px">⚠️ 分时源连接超时或网络过慢（取到 '+etfs.length+"/"+list.length+
@@ -1658,9 +1661,13 @@ function paintIntraday(){
   var last=bars[bars.length-1],lastIdx=null;
   for(var k=px.length-1;k>=0;k--){if(px[k]!==null&&isFinite(px[k])){lastIdx=px[k];break}}
   var chg=(lastIdx!==null&&isFinite(pv))?(lastIdx/pv-1)*100:null;
+  /* 开盘不足 20 根分钟柱时，「累计 ÷ 近20日全日日均」必然很低，容易被读成缩量 ⇒ 这段时间不报 %。 */
+  var early=T.length<20;
+  var pctTxt=early
+    ? "（对照 "+benchLab+" <b>"+f(bench,1)+" 亿</b>；开盘仅 <b>"+T.length+"</b> 分钟，样本太短，暂不给「已完成 %」）"
+    : "（"+benchLab+" "+f(bench,1)+" 亿 ⇒ 已完成 <b>"+f(last.cum/bench*100,1)+"%</b>）";
   var stat='<div class="idstat">截至 <b>'+hhmm(last.t)+"</b> · 最近一分钟 <b>"+f(last.inc,2)+
-    " 亿</b> · 累计 <b>"+f(last.cum,1)+"</b> 亿（"+benchLab+" "+f(bench,1)+" 亿 ⇒ 已完成 <b>"+
-    f(last.cum/bench*100,1)+"%</b>） · 上证 <b class='"+(chg!==null&&chg<0?"down":"up")+"'>"+
+    " 亿</b> · 累计 <b>"+f(last.cum,1)+"</b> 亿"+pctTxt+" · 上证 <b class='"+(chg!==null&&chg<0?"down":"up")+"'>"+
     (lastIdx!==null?f(lastIdx,2):"--")+"</b>"+(chg!==null?"（"+f(chg,2,true)+"%）":"")+
     " · 取到 <b>"+IDB.ok+"/"+IDB.total+"</b> 只"+
     (IDB.ok<IDB.total?' <span class="warn">（弱网部分数据，仅取到部分标的）</span>':"")+
@@ -1714,7 +1721,8 @@ function paintLiveAnalysis(s){
     (ratio!==null?"，最近 "+k+" 分钟均量为此前的 <b>"+f(ratio,2)+" 倍</b>":"")+
     (peak?"，单分钟峰值 <b>"+f(peak.inc,2)+" 亿</b>（"+hhmm(peak.t)+"）":"")+"。"+qtxt;
   var tone;
-  if(ratio!==null&&ratio>=1.15&&s.chg!==null&&s.chg>0)tone="尾段放量且指数在昨收上方，量价同向偏强";
+  if(trading&&n<20)tone="开盘不足 20 分钟（截至 "+hhmm(s.at)+"，仅 "+n+" 根分钟柱），量能结构还看不出来，约 10:00 后再判";
+  else if(ratio!==null&&ratio>=1.15&&s.chg!==null&&s.chg>0)tone="尾段放量且指数在昨收上方，量价同向偏强";
   else if(ratio!==null&&ratio>=1.15&&s.chg!==null&&s.chg<=0)tone="尾段放量但指数未站上昨收，更像托底或分歧，不宜当作进场确认";
   else if(ratio!==null&&ratio<=0.8&&s.chg!==null&&s.chg>0)tone="尾段缩量而指数上行，追价意愿有限";
   else if(!trading)tone="已收盘，量能为当日全天定格值，只用于复盘当日节奏";

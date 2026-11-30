@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A1 国家队持仓研究 · 现在能用吗</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--panel2:#f7f8fa;--line:#e3e6ec;--txt:#1c2330;--dim:#5a6472;
+--red:#d93630;--green:#0aa06e;--gold:#b07a1a;--blue:#2b5fd9;--purple:#7c5cd6;--teal:#0e8f96;--soft:#7a8494}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);margin:0;padding:18px 14px 70px;
+font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto}
+h1{font-size:23px;font-weight:650;margin:0 0 6px;letter-spacing:-.2px}
+h2{font-size:18px;font-weight:650;margin:34px 0 4px}
+h3{font-size:15px;font-weight:600;margin:20px 0 6px;color:var(--txt)}
+p{margin:9px 0}
+.sub{color:var(--dim);font-size:13px}
+.hero{background:linear-gradient(180deg,#fff,#fbfcfd);border:1px solid var(--line);
+border-radius:14px;padding:20px 20px 18px;box-shadow:0 1px 3px rgba(20,30,50,.05)}
+.lead{font-size:17px;line-height:1.75;margin:10px 0 0}
+.lead b{color:var(--red)}
+.verdict{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-size:12.5px;padding:5px 11px;border-radius:999px;background:#eef1f5;color:var(--dim);white-space:nowrap}
+.pill.ok{background:#e7f5ee;color:#0c7a4d}
+.pill.bad{background:#fdeceb;color:#b0342c}
+.pill.warn{background:#fff4e0;color:#8a5200}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 13px 11px}
+.kpi b{display:block;font-size:21px;font-weight:650;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.45}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px;margin:12px 0}
+.note{background:#fffbf2;border:1px solid #f1e2c4;border-radius:10px;padding:13px 15px;margin:14px 0;font-size:14.5px;line-height:1.7}
+.note b{color:#8a5200}
+.warnbox{background:#fdf5f4;border:1px solid #f2d6d3;border-radius:10px;padding:13px 15px;margin:14px 0;font-size:14.5px;line-height:1.7}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums;table-layout:fixed}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--dim);font-size:12.5px;background:var(--panel2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;width:30%}
+tbody tr:last-child td{border-bottom:none}
+tr.hl td{background:#f7fbfd}
+.up{color:var(--red);font-weight:600}
+.dn{color:var(--green);font-weight:600}
+.zero{color:var(--soft)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 7px;border-radius:5px;background:#eef1f5;color:var(--dim);margin-left:5px}
+.tag.ok{background:#e7f5ee;color:#0c7a4d}
+.tag.bad{background:#fdeceb;color:#b0342c}
+.tag.warn{background:#fff4e0;color:#8a5200}
+.bar{position:relative;height:16px;background:#eef1f5;border-radius:3px;overflow:hidden;min-width:60px}
+.bar i{position:absolute;top:0;bottom:0;background:var(--red);opacity:.78}
+.bar i.neg{background:var(--green)}
+.why{font-size:13.5px;color:var(--dim);line-height:1.65;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 14px}
+.step .n{font-size:11.5px;color:var(--soft);letter-spacing:.4px}
+.step b{display:block;font-size:14.5px;margin:4px 0 5px}
+.step p{font-size:13px;color:var(--dim);margin:0;line-height:1.6}
+ol,ul{margin:8px 0 8px 20px;padding:0}
+li{margin:6px 0;line-height:1.7}
+.foot{color:var(--soft);font-size:12px;line-height:1.7;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:12.5px}
+@media(max-width:720px){
+.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}
+table{font-size:13px}th:first-child,td:first-child{width:34%}
+h1{font-size:20px}.lead{font-size:15.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>A1 国家队持仓研究 · 现在到底能不能用</h1>
+<div class="sub">数据截止 2026-09-30 报告期（已披露部分）· 页面生成 2026-11-30 · 沪深300 成分内 · 季频</div>
+
+<div class="hero" style="margin-top:14px">
+  <div style="font-size:13px;color:var(--dim);letter-spacing:.4px">一句话结论</div>
+  <p class="lead">
+    方向是真的，但<b>强度不够、还会阶段性反向</b>。<br>
+    它能回答「这只票有没有国家队底仓」，<b>不能回答「什么时候买」</b>。
+    现在可以当背景判断用，<b>不要当买入信号用</b>。
+  </p>
+  <div class="verdict">
+    <span class="pill ok">数据底座：可用</span>
+    <span class="pill warn">信号强度：弱（IC≈0.04）</span>
+    <span class="pill bad">稳定性：2024–2025 反向</span>
+    <span class="pill bad">占比排序：不可用</span>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><b>35</b><span>报告期<br>2018Q1–2026Q3</span></div>
+  <div class="kpi"><b>619</b><span>只股票<br>当前成分 + 曾属成分</span></div>
+  <div class="kpi"><b>29</b><span>个可交易区间<br>按披露日切分</span></div>
+  <div class="kpi"><b>+0.04</b><span>最强信号的 IC<br>汇金 / 证金在榜</span></div>
+</div>
+
+<h2>一、先把三件事说清楚</h2>
+<p>这三件事是连着做的，前一步不通，后一步就没意义。</p>
+
+<div class="flow">
+  <div class="step">
+    <div class="n">E0 · 数据底座</div>
+    <b>把「国家队持了谁」做成可算的表</b>
+    <p>35 期 × 619 只 = 21,665 行。每行记着：汇金/证金/社保各自持了多少股、占流通 A 股多少、哪天公告的。</p>
+  </div>
+  <div class="step">
+    <div class="n">E1 · 口径消歧</div>
+    <b>9 个格子其实只有 6 个方向</b>
+    <p>「持股高低」和「近期在加还是在减」几乎是两件事（相关≈0）；但「排名强弱」和「变化量」是同一件事（相关 0.5~0.6），留一个就够。</p>
+  </div>
+  <div class="step">
+    <div class="n">E1b · 描述性 IC</div>
+    <b>先看方向对不对，不谈显著性</b>
+    <p>每季度按「本期披露完成后」建仓，持有到「下期披露完成」。共 29 段，算信号与下期收益的秩相关。</p>
+  </div>
+</div>
+
+<div class="note">
+  <b>为什么这一版可信：</b>成分池不再是「今天还在指数里的 300 只」回看 2018 年，而是用三只沪深300ETF 的半年报/年报持仓反推出的<b>历史逐期成分</b>（21 个半年度，与官方当前成分重合 299/300）。这一步修掉了真正的前视偏差——原来那版把「今天还活着」这个事后选择算成了收益，等权买持能虚增到 +171%，而同期指数只有 +1.2%。
+</div>
+
+<h2>二、这条信号到底有多强</h2>
+<p>IC 是「信号排名」和「下期收益排名」的相关系数，0 表示毫无关系，0.05 以上算能看，0.1 以上才算强。这里是<b>描述性</b>结果，不做显著性结论。</p>
+
+<table>
+<thead><tr><th>信号</th><th>IC 均值</th><th>正号占比</th><th style="width:26%">方向</th><th>判断</th></tr></thead>
+<tbody>
+<tr class="hl"><td>汇金 · 在榜（二值）</td><td class="up">+0.037</td><td>69%</td><td><div class="bar"><i style="left:50%;width:18.5%"></i></div></td><td><span class="tag warn">弱正</span></td></tr>
+<tr class="hl"><td>证金 · 在榜（二值）</td><td class="up">+0.047</td><td>69%</td><td><div class="bar"><i style="left:50%;width:23.5%"></i></div></td><td><span class="tag warn">弱正</span></td></tr>
+<tr><td>社保 · 在榜（二值）</td><td class="zero">−0.006</td><td>52%</td><td><div class="bar"><i class="neg" style="left:47%;width:3%"></i></div></td><td><span class="tag bad">无信号</span></td></tr>
+<tr><td>三层任一在榜（合并）</td><td class="up">+0.024</td><td>76%</td><td><div class="bar"><i style="left:50%;width:12%"></i></div></td><td><span class="tag warn">弱正</span></td></tr>
+<tr><td>国家队占流通 A 股比</td><td class="up">+0.032</td><td>66%</td><td><div class="bar"><i style="left:50%;width:16%"></i></div></td><td><span class="tag bad">非单调</span></td></tr>
+<tr><td>环比变化量</td><td class="up">+0.015</td><td>59%</td><td><div class="bar"><i style="left:50%;width:7.5%"></i></div></td><td><span class="tag bad">很弱</span></td></tr>
+<tr><td>时序强弱（滚动排名）</td><td class="dn">−0.006</td><td>39%</td><td><div class="bar"><i class="neg" style="left:47%;width:3%"></i></div></td><td><span class="tag bad">反向，弃</span></td></tr>
+</tbody>
+</table>
+
+<p class="why">条形以 0 为中点，长度按 |IC| 缩放（0.10 打满）。<b>社保那条基本是噪声</b>——它的持股变动来自 2019 年国有股划转（财政部把工行/农行/交行的股权划给社保），是政策动作，不是投资判断，所以后面所有结论都把它单独摘出去。</p>
+
+<h3>换成钱来看</h3>
+<p>比起 IC，更直观的是「在榜的股票，下一个季度比不在榜的多赚多少」：</p>
+
+<table>
+<thead><tr><th>层</th><th>在榜组 / 期</th><th>不在榜组 / 期</th><th>差</th></tr></thead>
+<tbody>
+<tr class="hl"><td>汇金</td><td>+1.60%</td><td>+0.89%</td><td class="up">+0.71pp</td></tr>
+<tr class="hl"><td>证金</td><td>+1.44%</td><td>+1.11%</td><td class="up">+0.33pp</td></tr>
+<tr><td>社保</td><td>+0.99%</td><td>+1.19%</td><td class="dn">−0.20pp</td></tr>
+</tbody>
+</table>
+
+<p class="why">季度差 +0.71pp，一年四次约 +2.8%（未扣成本）。听起来还行，但下一节就能看出为什么它<b>不能直接拿去用</b>。</p>
+
+<h2>三、什么时候灵，什么时候不灵</h2>
+<p>这是最关键的一张表。同样的算法，逐年拆开看，方向不是稳定的：</p>
+
+<table>
+<thead><tr><th>年份</th><th>汇金</th><th>证金</th><th>社保</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>2018</td><td class="up">+1.08</td><td class="up">+2.22</td><td class="dn">−0.38</td><td class="zero">熊市，国家队底仓抗跌</td></tr>
+<tr><td>2019</td><td class="up">+0.63</td><td class="dn">−3.09</td><td class="up">+1.98</td><td class="zero">成长股行情，证金失效</td></tr>
+<tr><td>2020</td><td class="up">+1.92</td><td class="dn">−0.60</td><td class="up">+0.39</td><td class="zero">核心资产牛</td></tr>
+<tr><td>2021</td><td class="up">+2.23</td><td class="up">+2.83</td><td class="dn">−1.13</td><td class="zero">结构市，信号最好的一年</td></tr>
+<tr><td>2022</td><td class="up">+1.63</td><td class="up">+2.65</td><td class="dn">−1.96</td><td class="zero">下跌市，底仓避险</td></tr>
+<tr><td>2023</td><td class="up">+2.07</td><td class="up">+2.92</td><td class="up">+1.51</td><td class="zero">震荡下行</td></tr>
+<tr><td>2024</td><td class="dn">−0.56</td><td class="dn">−0.79</td><td class="dn">−1.68</td><td class="zero">风格转向，开始反向</td></tr>
+<tr class="hl"><td>2025</td><td class="dn">−5.50</td><td class="dn">−6.54</td><td class="dn">−0.22</td><td class="zero"><b>全年重伤，一年抹掉三年</b></td></tr>
+<tr><td>2026</td><td class="up">+4.96</td><td class="up">+6.38</td><td class="dn">−0.36</td><td class="zero">仅 2 段，样本太少</td></tr>
+</tbody>
+</table>
+
+<div class="warnbox">
+<b>这张表要读出来的三件事：</b>
+<ol style="margin-top:6px">
+<li><b>2018–2023 六连正</b>，看起来很像一个稳定规律——这正是危险的地方，很多人会在这里下结论。</li>
+<li><b>2024–2025 连续两年翻负</b>，2025 年汇金 −5.50pp、证金 −6.54pp。<b>单是 2025 一年，就抹掉了 2021–2023 三年的累积优势。</b></li>
+<li><b>2026 回正到 +5~6pp</b>，但只有 2 段、且正好是证金大幅撤退之后——剩下的是核心资产，可能是幸存者效应，不足以证明恢复。</li>
+</ol>
+</div>
+
+<p>所以它不是一个「稳定 alpha」，更像<b>「低估值 / 护盘风格占优时」的伴随现象</b>。风格一切换，信号立刻反过来——2024–2025 正是小盘和成长跑赢的两年。</p>
+
+<h2>四、占比高低完全不管用</h2>
+<p>直觉上「国家队持股比例越高越好」，实测是<b>反的</b>。把 300 只按「国家队持股 ÷ 流通A股」分五档：</p>
+
+<svg viewBox="0 0 640 210" style="width:100%;height:auto;margin:8px 0 2px" role="img" aria-label="五档超额收益柱状图">
+  <line x1="52" y1="168" x2="620" y2="168" stroke="#e3e6ec" stroke-width="1"/>
+  <g font-family="-apple-system,PingFang SC,sans-serif" font-size="11" fill="#7a8494">
+    <text x="10" y="172">0</text><text x="6" y="122">0.5</text><text x="6" y="72">1.0</text>
+    <line x1="52" y1="118" x2="620" y2="118" stroke="#f0f2f6"/><line x1="52" y1="68" x2="620" y2="68" stroke="#f0f2f6"/>
+  </g>
+  <g>
+    <rect x="78" y="145" width="72" height="23" fill="#d93630" opacity=".78" rx="2"/>
+    <rect x="188" y="72" width="72" height="96" fill="#d93630" opacity=".78" rx="2"/>
+    <rect x="298" y="127" width="72" height="41" fill="#d93630" opacity=".78" rx="2"/>
+    <rect x="408" y="72" width="72" height="96" fill="#d93630" opacity=".78" rx="2"/>
+    <rect x="518" y="163" width="72" height="5" fill="#5a6472" opacity=".55" rx="2"/>
+  </g>
+  <g font-family="-apple-system,PingFang SC,sans-serif" font-size="12" fill="#1c2330" text-anchor="middle" font-weight="600">
+    <text x="114" y="139">0.23</text><text x="224" y="65">0.96</text><text x="334" y="120">0.41</text>
+    <text x="444" y="65">0.96</text><text x="554" y="156" fill="#5a6472">0.05</text>
+  </g>
+  <g font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5" fill="#5a6472" text-anchor="middle">
+    <text x="114" y="188">Q1 最低</text><text x="224" y="188">Q2</text><text x="334" y="188">Q3</text>
+    <text x="444" y="188">Q4</text><text x="518" y="204" font-weight="600" fill="#b0342c">Q5 最高</text>
+  </g>
+  <text x="10" y="24" font-family="-apple-system,PingFang SC,sans-serif" font-size="12" fill="#5a6472">每期相对沪深300 的超额收益（%）· 34 期均值</text>
+</svg>
+
+<p><b>形状是「W」，不是单调上升。</b>最高的 Q5 一档只有 +0.05%，比最低的 Q1 还差；中间 Q2、Q4 反而最好（+0.96%）。首末档差 <b>−0.18pp</b>，方向还是负的。</p>
+
+<div class="note">
+<b>为什么最高的一档反而最差：</b>国家队占流通比最高的那批，几乎都是<b>工行、农行、中行、中石油</b>这类——汇金持有它们 30%+，是 2003 年注资和 2015 年救市形成的<b>控股身份</b>，不是因为看好。这类股票弹性最低、最能抗跌也最不涨。所以「占比高」度量的是<b>历史身份</b>，不是<b>当前态度</b>。
+</div>
+
+<p>这也解释了为什么「变化量」和「时序强弱」都不行：汇金、证金在<b>持有中</b>的季度里，环比变化的中位数是 <b>0 万股</b>——它们建仓后基本不动。所谓「变化」绝大多数是<b>新进前十 / 掉出前十</b>两种事件，而这种进出里有 16.6% 是「后来又被挤回来了」，含大量十个名次之外的噪声。</p>
+
+<h2>五、三条硬限制（不处理会算错）</h2>
+
+<div class="card">
+<h3>1. 只能看见前十大流通股东</h3>
+<p>国家队如果排在第 11 名之后，数据里就是 0，和「清仓了」显示成一样。全期 289 笔「消失」事件里，16.6% 后来又出现——说明当时并没走，只是掉出前十。<b>所以 0 不能读成「国家队撤了」。</b></p>
+</div>
+
+<div class="card">
+<h3>2. 三个结构断点，跨断点不能比</h3>
+<p>2019Q4 社保从 166 亿股跳到 476 亿股（国有股划转，一次性）；2021 年汇金命中从 137 只收缩到 61 只（退出中小盘）；2026 年证金在榜 115→77→23 只、共 92 笔退出（真实撤退，已逐笔核实，不是数据缺失）。<b>这三处前后，「占比」的时序排名不可比。</b></p>
+</div>
+
+<div class="card">
+<h3>3. 有效样本只有 18~25 个，不是 29 个</h3>
+<p>季度数据有自相关，IC 序列的 AR(1) 约 0.2，折减后有效观测 <b>18~19 个</b>（汇金 18.9、证金 18.3）。比之前担心的「只有 4~9 个」要好——那是<b>持股水平</b>的自相关，IC 是横截面量，自相关低得多。但 18 个观测仍不足以支撑强结论，这是只能报描述性结果的原因。</p>
+</div>
+
+<h2>六、所以现在怎么用</h2>
+
+<p><b>能做的三件事：</b></p>
+<ol>
+<li><b>当「底仓有无」的定性背景。</b>看到一只票，查一下汇金/证金在不在前十大——在，说明有长期资金托底，回撤时有缓冲；<b>但这不构成上涨理由</b>，2025 年就是反例。</li>
+<li><b>用「在榜」而不是「占比」。</b>二值信号（在/不在）方向最干净；占比高低已经被证明非单调，别排序。</li>
+<li><b>只在汇金 + 证金同时命中的小池子里观察。</b>这两层方向一致、社保无效，合起来大约每期 100~150 只，是一个可管理的观察池。</li>
+</ol>
+
+<p><b>不能做的三件事：</b></p>
+<ul>
+<li>不能当独立选股策略——IC 0.04、2024–2025 连负，跑不过交易成本。</li>
+<li>不能用社保线——那是政策划转，不是投资行为。</li>
+<li>不能用「持股比例排序」——Q5 最差，用了会系统性买在弹性最低的票上。</li>
+</ul>
+
+<div class="note">
+<b>下一步（E2）要验证的事：</b>把「国家队在榜」当<b>环境变量</b>而不是选股因子——即「在低估值、缩量、市场情绪弱的时候，国家队底仓的抗跌性才值钱」。这个交互项如果能过检验，用法就变成<b>择时开关</b>而不是<b>选股打分</b>。这也符合 2018–2023 正、2024–2025 负的实际形态。
+</div>
+
+<h2>七、口径与免责</h2>
+<p class="foot">
+<b>数据</b>：东财十大流通股东明细（35 期，2018Q1–2026Q3）、巨潮股本变动（流通A股）、东财后复权日线（618/619 只，1 只已退市）、中证指数当前成分 + 三只沪深300ETF 半年报/年报反推的历史逐期成分（619 只并集）。<br>
+<b>收益口径</b>：每期取本期公告日的 P90 分位作为切点，只保留已披露的股票；建仓在切点后首个交易日收盘，持有到下期切点后首个交易日收盘；后复权价，不含分红税与交易成本。<br>
+<b>IC 口径</b>：秩相关（Spearman），逐期计算后取均值；正号占比 = IC&gt;0 的期数占比；有效样本 = 期数 ×(1−AR1)/(1+AR1)。<br>
+<b>声明</b>：本页为研究方法记录，<b>不是投资建议</b>，不承诺收益、不保证准确率。所有 IC 为描述性统计，<b>未做显著性检验</b>，不构成任何买卖依据。历史规律可能失效，2024–2025 已发生过一次。
+</p>
+
+</div>
+</body>
+</html>

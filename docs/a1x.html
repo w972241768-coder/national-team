@@ -318,7 +318,115 @@ h1{font-size:20px}.lead{font-size:15.5px}
 如果以后还想在这上面投入，唯一可能有价值的方向不是改因子，而是<b>换数据</b>：季度十大流通股东这个口径，天生分辨率太粗（一年四次、只看前十）。要做「国家队行为」研究，需要的是<b>日频的 ETF 份额与申赎</b>——那条线就是你已经在用的穿透率看板，它的分辨率和时效性比这个高一个量级。
 </div>
 
-<h2>八、口径与免责</h2>
+<h2>八、档案索引（几个月后回来看这里）</h2>
+<p>这一节不是结论，是<b>给自己留的档案</b>：为什么否掉、脚本在哪、哪些数字已经作废。
+完整版（含 10 条踩坑记录）在本地 <code>out\A1x\INDEX.md</code>。</p>
+
+<h3>8.1 四步否证，一步比一步否得多</h3>
+<div class="flow">
+<div class="step">
+  <div class="n">E1b · 方向</div>
+  <b>IC +0.042，同号率 81%</b>
+  <p>汇金 +0.056 / 证金 +0.062 / 社保 −0.001。<b>方向为正</b>，但量级只够当背景。</p>
+</div>
+<div class="step no">
+  <div class="n">E1b · 逐年</div>
+  <b>2024 转负，2025 重伤</b>
+  <p>2018–2023 六连正；2024 −0.57/−0.99；2025 <b>−1.67/−2.04</b>。<b>一年抹掉三年。</b></p>
+</div>
+<div class="step no">
+  <div class="n">E2 · 交互项</div>
+  <b>四维度全部 &#124;t&#124; &lt; 1.3</b>
+  <p>低估值 −0.54、缩量 −0.22、弱动量 +1.68、深回撤 +2.13。三条件叠加仅 +0.3pp/月，而期内标准差 1.8 —— <b>噪声是信号 6 倍</b>。</p>
+</div>
+<div class="step no">
+  <div class="n">E2 · 固定效应</div>
+  <b>股票 FE 下 −0.894（t −2.84）</b>
+  <p>无FE +0.159 → 期FE +0.110 → <b>股票FE −0.894</b> → 双向 −0.601。秩口径 +0.0394 → <b>+0.0064（t +0.40）归零</b>。溢价来自<b>选了哪批股票</b>，不是跟随信号。</p>
+</div>
+</div>
+
+<div class="warnbox">
+<b>决定性的一问：</b>「同一只股票，它在榜的那几个季度，比它不在榜的那几个季度涨得更好吗？」<br>
+答案：<b>不是，而且显著更差。</b>事件研究也印证 —— 进榜 +0.30、<b>在榜续持 −0.07（唯一为负的状态）</b>、掉出前十 +1.20。
+</div>
+
+<h3>8.2 脚本与产物（按执行顺序）</h3>
+<table style="font-size:13px">
+<thead><tr><th style="width:33%">脚本</th><th>干什么</th><th style="width:32%">产物</th></tr></thead>
+<tbody>
+<tr><td><code>e0d_hist_cons.py</code></td><td>三只 ETF 半年报/年报全量持仓反推历史逐期成分</td><td class="zero">hist_cons.csv</td></tr>
+<tr><td><code>e0_build_panel.py</code></td><td>建面板 619 只 × 35 期（三层持股/股本/公告日/在池标记）</td><td class="zero">nt_panel.pkl</td></tr>
+<tr><td><code>e0b_prices.py</code></td><td>后复权日线（东财 hfq，禁减法前复权）+ 基准</td><td class="zero">px_hfq.pkl</td></tr>
+<tr><td><code>e0c_diag_*.py</code> ×5</td><td>五轮诊断：老新成员 / 披露完整性 / 消失事件 / 回原始名册 / 挤出前十</td><td class="zero">仅打印</td></tr>
+<tr><td><code>e1_profile.py</code></td><td>九格消歧：分布 / 零值 / 互相关 / 自相关（<b>不看收益</b>）</td><td class="zero">e1_*.csv json</td></tr>
+<tr><td><code>e1b_desc_ic.py</code></td><td>描述性 IC（只出方向量级，不做显著性）</td><td class="zero">e1b_*.csv json</td></tr>
+<tr><td><code>e2_env.py</code></td><td>环境变量 + 双向 FE within 变换 + CR1 聚类</td><td class="zero">e2_panel.pkl</td></tr>
+<tr class="hl"><td><code>a1x_lookup.py</code></td><td><b>日常唯一可用</b>：查单只股票 35 期底仓（支持 --asof 防前视）</td><td class="zero">—</td></tr>
+</tbody>
+</table>
+<p class="why">报告：<code>make_e0_report.py</code> → E0 体检（8 章）；<code>make_e1_report.py</code> → E1 消歧。全部自包含 HTML，内联 SVG，不依赖外网。</p>
+
+<h3>8.3 ⛔ 已作废的数字（别再翻出来用）</h3>
+<p>口径改过三次，早期数字在网上和聊天记录里还能搜到，<b>全是错的</b>：</p>
+
+<div class="card">
+<p><b class="dn">IC 0.024 / 0.037 / 0.047</b> <span class="tag bad">作废</span><br>
+首版 29 期里含 <b>8 个年末期</b> —— 年报与 Q1 季报法定截止同为 4-30，两期切点几乎重合，实测收益窗口 <b>0~5 个交易日（5 期是 0 天）</b>，纯噪声。<br>
+<span class="up">→ 26 期：0.042 / 0.056 / 0.062</span></p>
+</div>
+
+<div class="card">
+<p><b class="dn">「在榜组每季 +0.71pp」</b> <span class="tag bad">作废</span><br>
+同上 0 日窗口，且未按窗口长度月度化（各期 2~6 个月不等）。<br>
+<span class="up">→ +0.26pp/月</span>（汇金）</p>
+</div>
+
+<div class="card">
+<p><b class="dn">五档 0.23 / 0.96 / 0.41 / 0.96 / 0.05</b> <span class="tag bad">作废</span><br>
+含 0 日窗口，且是绝对收益而非月度化超额。<br>
+<span class="up">→ 0.11 / 0.38 / 0.26 / 0.27 / 0.03（pp/月）</span>，仍是 W 形、Q5 最差</p>
+</div>
+
+<div class="card">
+<p><b class="dn">「有效样本只有 4~9 个」</b> <span class="tag bad">作废</span><br>
+那是<b>持股水平</b>的 AR(1)（0.66~0.78），不是 IC 序列的。IC 是横截面量，自相关只有 0.2 左右。<br>
+<span class="up">→ 18~19 个</span>（汇金 18.9 / 证金 18.3）</p>
+</div>
+
+<div class="card">
+<p><b class="dn">命中率 65.1% / 「85.0%→35.3%」</b> <span class="tag bad">作废</span><br>
+两层错：① 用今天的 300 只回看 2018（前视）；② 「未上市」被当成「持股 0」参与排序。<br>
+<span class="up">→ 619 只历史并集、剔除未上市后：全期 51.2%</span>（11,083 / 21,665）</p>
+</div>
+
+<div class="card">
+<p><b class="dn">2026 证金退出「90 笔」</b> <span class="tag bad">作废</span><br>
+只是当前 300 只成分口径。<br>
+<span class="up">→ 92 笔</span>（619 只并集），仍 0 笔回归</p>
+</div>
+
+<div class="card">
+<p><b class="dn">「等权买持 +171%」</b> <span class="tag warn">禁止当收益引用</span><br>
+那不是策略收益，是「今天还留在指数里」这个<b>事后选择</b>的贡献（同期沪深300 仅 +1.2%）。只能当生存偏差的量化，也是「必须用指数做基准」的纪律来源。</p>
+</div>
+
+<div class="card">
+<p><b class="dn">早期「三层命中」读数</b> <span class="tag bad">作废</span><br>
+宽松正则误伤 20+ 家民企（杭州博海汇金、新疆万源汇金、石家庄鑫汇金…）和辽宁省社保。<br>
+<span class="up">→ 改锚定前缀</span>：<code>^中央汇金</code> / <code>^中国证券金融</code> / <code>^全国社保</code></p>
+</div>
+
+<h3>8.4 什么条件下才值得重启</h3>
+<p><b>不要在现有数据上继续改因子</b> —— 交互项、五档、时序排名、变化量，四个方向全否。真要重启只有换数据：</p>
+<ul>
+<li><b>日频 ETF 份额 / 申赎</b>（首选）。季度十大流通股东一年只有 4 次、只看前 10 名，分辨率天生不够。日频申赎是<b>实时行为</b>而非季度快照 —— 这正是穿透率看板已经在做的事，直接复用。</li>
+<li><b>全持仓数据</b>（非前十大）。能消除「被挤出前十」的 0 值歧义（全期 289 笔消失里 16.6% 后来重现）。需付费源。</li>
+<li><b>事件驱动</b>。唯一留正的信号是「掉出前十 +1.20」，可能是超跌反弹。<b>样本仅 176 笔</b>，必须极谨慎。</li>
+</ul>
+<p class="why"><b>明确不要再做</b>：把「在榜」当选股因子、用占比排序、把社保当信号、在季度前十大上再叠环境变量。</p>
+
+<h2>九、口径与免责</h2>
 <p class="foot">
 <b>数据</b>：东财十大流通股东明细（35 期，2018Q1–2026Q3）、巨潮股本变动（流通A股）、东财后复权日线（618/619 只，1 只已退市）、中证指数当前成分 + 三只沪深300ETF 半年报/年报反推的历史逐期成分（619 只并集）、乐咕沪深300 滚动PE/PB（月度，2005 至今）、东财沪深300 指数日线含成交额。<br>
 <b>收益口径</b>：每期取本期公告日 P90 分位作切点，只保留已披露的股票；建仓在切点后首个交易日收盘，持有到下期切点后首个交易日收盘；<b>剔除年末期</b>（窗口 0~5 交易日）；窗口 2~6 个月不等，已按交易日数/21 月度化；后复权价，不含分红税与交易成本。<br>

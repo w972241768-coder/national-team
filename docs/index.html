@@ -449,7 +449,7 @@ h2.pstitle small{display:inline}
   </div>
 </details>
 
-<h2 id="part1">一 · 盘中实时行情 <small>LIVE · 盘中 30 分钟自动刷新 · 收盘后仅取一次最终值 · 版本 20261130-0950</small></h2>
+<h2 id="part1">一 · 盘中实时行情 <small>LIVE · 盘中 30 分钟自动刷新 · 收盘后仅取一次最终值 · 版本 20261130-1020</small></h2>
 <div class="note" id="qnote">正在连接实时行情源…</div>
 <!--IDB:START-->
 <div class="panel">
@@ -1108,7 +1108,7 @@ function loadQuoteSnap(){
 /* 版本自检：ver.json 只有几十字节，弱网也能拿到。
    若云端版本比本页新，说明用户看到的是浏览器缓存的旧版，直接给一键更新入口。
    ⚠️ 旧版本身没有这段代码，所以本次升级仍需要用户打开带 ?v= 的新链接或点按钮。 */
-var BUILD_ID="20261130-0950";
+var BUILD_ID="20261130-1020";
 function forceUpdate(){
   try{location.replace(location.pathname+"?v="+Date.now())}
   catch(e){location.reload()}
@@ -1116,10 +1116,12 @@ function forceUpdate(){
 function checkBuild(){
   fetchTO("ver.json?t="+Date.now(),6000).then(function(r){return r.json()}).then(function(v){
     if(!v||!v.build||v.build===BUILD_ID)return;
+    /* 云端版本不高于本页就不打扰（ver.json 可能落后于 BUILD_ID，旧判据会永久误报） */
+    if(String(v.build)<=String(BUILD_ID))return;
     if(document.getElementById("buildWarn"))return;
     var b=document.createElement("div");
     b.id="buildWarn";b.className="status warnbox";
-    b.innerHTML="⚠️ <b>检测到新版本</b>：你打开的是浏览器缓存的旧页面（"+esc(BUILD_ID)+
+    b.innerHTML="⚠️ <b>云端已更新</b>：你打开的是浏览器缓存的旧页面（"+esc(BUILD_ID)+
       "），最新为 "+esc(v.build)+"。旧版在弱网下可能一直停在「载入中…」。"+
       '<button class="btn" onclick="forceUpdate()">点此更新到最新版</button>';
     var h=document.querySelector("header.hdr");

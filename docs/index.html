@@ -1110,7 +1110,7 @@ function loadQuoteSnap(){
 /* 版本自检：ver.json 只有几十字节，弱网也能拿到。
    若云端版本比本页新，说明用户看到的是浏览器缓存的旧版，直接给一键更新入口。
    ⚠️ 旧版本身没有这段代码，所以本次升级仍需要用户打开带 ?v= 的新链接或点按钮。 */
-var BUILD_ID="20261130-1020";
+var BUILD_ID="20261204-1345";
 function forceUpdate(){
   try{location.replace(location.pathname+"?v="+Date.now())}
   catch(e){location.reload()}
@@ -1861,8 +1861,25 @@ function sy(v){
 var ZGNB={ok:false,pct:null,value:null,state:"",date:"",fetched:"",error:"",stale:false};
 function zDay(s){return String(s||"").replace(/-/g,"").slice(0,8)}
 function zValid(j){return !!(j&&j.ok===true&&j.change_pct!==null&&j.change_pct!==undefined)}
-/* 盘中只认当天交易日；周末/盘后不误报「未更新」，只标最近交易日 */
-function zStale(j){var d=zDay(j.trade_date||j.updated_at);return isTradingNow()&&d!==bjDate8()}
+/* 盘中新鲜度：必须「交易日是今天 + 抓取时间在 45 分钟内」才算实时。
+   2026-12-04 事故：09:59 抓的快照在 13:28 仍被判实时（旧逻辑只比日期），
+   而 0AMV 早盘与收盘能差 10pp（11-27 09:39 +1.0% → 收盘 +11.31%）。 */
+var Z_STALE_MIN=45;
+function zFetchAgeMin(j){
+  var ft=String(j&&j.fetched_at||"");
+  var m=ft.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if(!m)return null;
+  // fetched_at 是北京时间字符串，减 8 小时转 UTC 再与 Date.now() 比
+  var ts=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-8,+m[5]);
+  var age=(Date.now()-ts)/60000;
+  return isFinite(age)&&age>=-5?age:null;
+}
+function zStale(j){
+  if(!isTradingNow())return false;          // 盘后/周末不误报，保留最近交易日值
+  if(zDay(j.trade_date||j.updated_at)!==bjDate8())return true;
+  var age=zFetchAgeMin(j);
+  return age===null?true:age>Z_STALE_MIN;   // 无抓取时间也按滞后处理
+}
 function zNewer(a,b){
   var ta=String(a&&a.fetched_at||""),tb=String(b&&b.fetched_at||"");
   if(ta!==tb)return ta>tb?a:b;
@@ -1898,7 +1915,8 @@ function loadZgnbLive(noDispatch){
     ZGNB.fetched=String(j.fetched_at||"");
     ZGNB.stale=zStale(j);
     ZGNB.error=""; LASTZ=Date.now();
-    NET.zgnb=(ZGNB.stale?"滞后 ":"实时 ")+ZGNB.date+" "+f(ZGNB.pct,2,true)+"%";
+    NET.zgnb=(ZGNB.stale?"滞后 ":"实时 ")+ZGNB.date+" "+f(ZGNB.pct,2,true)+"%"+
+        (ZGNB.fetched?"（抓取 "+ZGNB.fetched.slice(11,16)+"）":"");
     ZBUSY=false; zPaintAll();
     if(ZGNB.stale&&!noDispatch)autoFetchAmv();
   }).catch(function(e){
@@ -1981,8 +1999,8 @@ function amvRefreshSrc(){
   var lab=amvAsofLabel();
   var live=ZGNB.ok
     ? (ZGNB.stale
-       ? '<b class="warn">zgnb.top 上游仍停在 '+esc(ZGNB.date||'--')+
-         '（抓取 '+esc(ZGNB.fetched||'--')+'）</b>：盘中每 5 分钟重试；'
+       ? '<b class="warn">zgnb.top 快照滞后：'+esc(ZGNB.date||'--')+
+         '（抓取 '+esc(ZGNB.fetched||'--')+'）</b>：盘中每 20 秒重试并自动补触发抓取；'
        : '顶部涨跌幅为 <b style="color:var(--red)">zgnb.top 实时</b>（'+esc(ZGNB.date||ZGNB.fetched)+
          '，抓取 '+esc(ZGNB.fetched.slice(11)||'')+'）；')
     : (ZGNB.error?'<b class="warn">zgnb 实时源不可用（'+esc(ZGNB.error)+'），已回落估算</b>；':'');
@@ -1999,9 +2017,11 @@ function paintVAmv(){
   if(ZGNB.ok&&ZGNB.pct!==null&&!isNaN(ZGNB.pct)){
     var zp=Number(ZGNB.pct),zc=zp>0?'up':(zp<0?'down':'');
     var zlab=ZGNB.date.length>=8?ZGNB.date.slice(5,7)+'-'+ZGNB.date.slice(8,10):ZGNB.date;
-    /* 上游文件停在昨天就不许叫「实时」：日期不符直接标滞后，避免误导 */
+    var ztim=ZGNB.fetched.length>=16?ZGNB.fetched.slice(11,16):'';
+    /* 只有「当天 + 45 分钟内抓取」才配叫实时；否则明确标出快照时刻 */
     el.innerHTML='活跃市值 <b class="'+zc+'">'+(zp>0?'+':'')+zp.toFixed(2)+'%</b>'+
-      '<small>'+(ZGNB.stale?'zgnb · ':'zgnb实时 · ')+esc(zlab)+'</small>'+
+      '<small>'+(ZGNB.stale?'zgnb快照 · ':'zgnb实时 · ')+esc(zlab)+
+        (ztim?' '+esc(ztim):'')+'</small>'+
       (ZGNB.stale?'<small style="color:#b45309;font-weight:600">上游未更新</small>':'');
     return;
   }

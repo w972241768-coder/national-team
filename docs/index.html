@@ -386,6 +386,7 @@ h2.pstitle small{display:inline}
     <span class="tag" id="cd">--</span>
     <button class="btn" onclick="loadQuotes(true)">手动刷新行情</button>
     <button class="btn" onclick="forceUpdate()">强制更新页面</button>
+    <a class="btn pri" href="https://w972241768-coder.github.io/ETF-hangye/" target="_blank" style="text-decoration:none">📊 申万行业跟踪 ↗</a>
   </div>
 </header>
 
@@ -3225,13 +3226,20 @@ function pollGen(){
 function runWF(){
   var tok=($("tok").value||"").trim()||localStorage.getItem("ntGhToken")||"";
   if(!tok){$("st").textContent="请先粘贴 GitHub Token（仅需 repo 权限）。";return;}
-  $("st").textContent="正在触发云端重算…";
-  fetch("https://api.github.com/repos/"+REPO+"/actions/workflows/"+WF+"/dispatches",{
-    method:"POST",
-    headers:{"Authorization":"token "+tok,"Accept":"application/vnd.github+json","Content-Type":"application/json"},
-    body:JSON.stringify({ref:REF})
-  }).then(function(r){
-    if(r.status===204){$("st").textContent="✅ 已触发，等待云端完成…";pollGen()}
+  $("st").textContent="正在触发云端重算（国家队+行业看板）…";
+  var hdr={"Authorization":"token "+tok,"Accept":"application/vnd.github+json","Content-Type":"application/json"};
+  var p1=fetch("https://api.github.com/repos/"+REPO+"/actions/workflows/"+WF+"/dispatches",{
+    method:"POST",headers:hdr,body:JSON.stringify({ref:REF})
+  });
+  var p2=fetch("https://api.github.com/repos/w972241768-coder/ETF-hangye/actions/workflows/update.yml/dispatches",{
+    method:"POST",headers:hdr,body:JSON.stringify({ref:"main"})
+  }).catch(function(){return {status:0};});
+  Promise.all([p1,p2]).then(function(res){
+    var r=res[0],r2=res[1];
+    if(r.status===204){
+      $("st").textContent=(r2&&r2.status===204)?"✅ 已同步触发国家队+行业双看板，等待云端完成…":"✅ 已触发国家队重算，等待云端完成…";
+      pollGen();
+    }
     else if(r.status===401||r.status===403)$("st").textContent="❌ Token 无效或无 repo 权限";
     else $("st").textContent="⚠️ 返回 "+r.status+"，请到 Actions 页确认";
   }).catch(function(){

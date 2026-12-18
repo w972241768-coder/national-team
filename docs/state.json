@@ -1,9 +1,9 @@
 {
-  "gen": "20261218-134320",
+  "gen": "20261218-184337",
   "asof": "20261217",
   "rows": 2905,
-  "built_cst": "2026-12-18 13:43 CST",
-  "source": "sse",
+  "built_cst": "2026-12-18 18:43 CST",
+  "source": "baseline",
   "sse_probe": {
     "ok": true,
     "date": "2026-12-17",

@@ -1,14 +1,15 @@
 {
-  "gen": "20261222-145651",
+  "gen": "20261222-195755",
   "asof": "20261221",
   "rows": 2907,
-  "built_cst": "2026-12-22 14:56 CST",
-  "source": "sse",
+  "built_cst": "2026-12-22 19:57 CST",
+  "source": "baseline",
   "sse_probe": {
-    "ok": true,
+    "ok": false,
     "date": "2026-12-21",
-    "rows": 948,
-    "v510300": "6428658.77"
+    "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   },
-  "warnings": []
+  "warnings": [
+    "上交所 1/1 天请求失败（多因份额未公布，或境外 runner 不可达），保持基线：20261222"
+  ]
 }
